@@ -9,8 +9,6 @@ type SubdomainLink = {
   host: string;
   summary: string;
   tag: string;
-  imageUrl: string;
-  imageAlt: string;
 };
 
 const PILLARS: Pillar[] = [
@@ -47,24 +45,21 @@ const SUBDOMAINS: SubdomainLink[] = [
     host: "nhl.positd.com",
     summary: "Interactive roster, cap-modeling, and front-office data sandbox.",
     tag: "Live Subdomain",
-    imageUrl:
-      "https://images.unsplash.com/photo-1515703407324-5f753afd8be8?auto=format&fit=crop&w=1200&q=80",
-    imageAlt: "Hockey rink ice surface and boards",
   },
 ];
 
 const PERSONAL_INTERESTS = [
   {
-    label: "Hockey Systems & Analytics",
-    detail: "Following roster construction, cap dynamics, and front-office decision modeling.",
+    label: "Hockey & GM Modeling",
+    detail: "Roster construction, cap math, and building custom NHL front-office views.",
   },
   {
-    label: "Probabilistic Pattern Research",
-    detail: "Testing odds-weighted market frameworks and free-data pipelines in spare cycles.",
+    label: "Probabilistic Market Research",
+    detail: "Odds-weighted pattern frameworks and free-data experiments.",
   },
   {
     label: "Woodworking & Craft",
-    detail: "Milling, finishing, and building physical pieces away from screens.",
+    detail: "Slabs, resin, and hands-on shop work away from screens.",
   },
 ];
 
@@ -73,7 +68,7 @@ export default function HomePage() {
     <main className="min-h-screen bg-neutral-950 text-neutral-100">
       <div className="mx-auto max-w-5xl px-6 py-16 space-y-20">
         {/* Header / Nav */}
-        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-800 pb-6">
+        <header className="flex items-center justify-between border-b border-neutral-800 pb-6">
           <span className="text-sm font-semibold tracking-wider uppercase text-neutral-200">
             positd.com
           </span>
@@ -97,42 +92,31 @@ export default function HomePage() {
         </header>
 
         {/* Hero */}
-        <section className="grid gap-8 lg:grid-cols-12 lg:items-center">
-          <div className="space-y-5 lg:col-span-7">
-            <p className="text-xs font-medium uppercase tracking-widest text-neutral-400">
-              Technical Consulting &amp; Advisory
-            </p>
-            <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-white">
-              Resilient systems, pragmatic security, and software built for real operations.
-            </h1>
-            <p className="text-base text-neutral-400 leading-relaxed">
-              Grounded in over two decades of enterprise IT, cybersecurity operations, and
-              infrastructure leadership across mission-critical utility and manufacturing
-              environments.
-            </p>
-            <div className="pt-2 flex flex-wrap gap-3">
-              <a
-                href="#contact"
-                className="rounded-md bg-white px-4 py-2 text-sm font-medium text-neutral-950 hover:bg-neutral-200 transition"
-              >
-                Get in touch
-              </a>
-              <a
-                href="#capabilities"
-                className="rounded-md border border-neutral-700 px-4 py-2 text-sm font-medium text-neutral-200 hover:border-neutral-500 transition"
-              >
-                Explore capabilities
-              </a>
-            </div>
-          </div>
-          <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-xl border border-neutral-800 bg-neutral-900">
-              <img
-                src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80"
-                alt="Server infrastructure racks in a data center"
-                className="h-64 w-full object-cover opacity-85"
-              />
-            </div>
+        <section className="space-y-5 max-w-2xl">
+          <p className="text-xs font-medium uppercase tracking-widest text-neutral-400">
+            Technical Consulting &amp; Advisory
+          </p>
+          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-white">
+            Resilient systems, pragmatic security, and software built for real operations.
+          </h1>
+          <p className="text-base text-neutral-400 leading-relaxed">
+            Grounded in over two decades of enterprise IT, cybersecurity operations, and
+            infrastructure leadership across mission-critical utility and manufacturing
+            environments.
+          </p>
+          <div className="pt-2 flex flex-wrap gap-3">
+            <a
+              href="#contact"
+              className="rounded-md bg-white px-4 py-2 text-sm font-medium text-neutral-950 hover:bg-neutral-200 transition"
+            >
+              Get in touch
+            </a>
+            <a
+              href="#capabilities"
+              className="rounded-md border border-neutral-700 px-4 py-2 text-sm font-medium text-neutral-200 hover:border-neutral-500 transition"
+            >
+              Explore capabilities
+            </a>
           </div>
         </section>
 
@@ -155,25 +139,24 @@ export default function HomePage() {
         </section>
 
         {/* About */}
-        <section id="about" className="border-t border-neutral-800 pt-12 space-y-6">
-          <div className="max-w-3xl space-y-3">
+        <section id="about" className="border-t border-neutral-800 pt-12 space-y-5">
+          <div className="max-w-2xl space-y-2">
             <h2 className="text-sm font-medium uppercase tracking-widest text-neutral-400">
               About
             </h2>
-            <p className="text-base text-neutral-300 leading-relaxed">
-              Posit Data is the consulting practice of Craig Williams—focused on helping teams
-              stabilize critical infrastructure, sharpen security operations, and ship focused
-              internal software without unnecessary ceremony.
+            <p className="text-sm text-neutral-400 leading-relaxed">
+              Independent advisory focused on high-availability infrastructure, security operations,
+              and targeted internal tooling—without resume bloat.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-3">
             {PERSONAL_INTERESTS.map((item) => (
               <div
                 key={item.label}
-                className="rounded-lg border border-neutral-800 bg-neutral-900/30 p-5 space-y-1.5"
+                className="rounded-lg border border-neutral-800/80 bg-neutral-900/30 p-4 space-y-1"
               >
-                <h3 className="text-sm font-medium text-white">{item.label}</h3>
-                <p className="text-sm text-neutral-400 leading-relaxed">{item.detail}</p>
+                <h3 className="text-sm font-medium text-neutral-200">{item.label}</h3>
+                <p className="text-xs text-neutral-400 leading-relaxed">{item.detail}</p>
               </div>
             ))}
           </div>
@@ -196,25 +179,18 @@ export default function HomePage() {
                 href={`https://${item.host}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group overflow-hidden rounded-lg border border-neutral-800 bg-neutral-900/40 hover:border-neutral-600 transition"
+                className="group rounded-lg border border-neutral-800 bg-neutral-900/40 p-5 hover:border-neutral-600 transition"
               >
-                <img
-                  src={item.imageUrl}
-                  alt={item.imageAlt}
-                  className="h-40 w-full object-cover opacity-80 group-hover:opacity-95 transition"
-                />
-                <div className="p-5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-medium text-white group-hover:underline underline-offset-4">
-                      {item.name}
-                    </span>
-                    <span className="rounded border border-neutral-700 px-2 py-0.5 text-[11px] uppercase tracking-wider text-neutral-400">
-                      {item.tag}
-                    </span>
-                  </div>
-                  <div className="mt-1 text-xs text-neutral-500">{item.host}</div>
-                  <p className="mt-3 text-sm text-neutral-400">{item.summary}</p>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-medium text-white group-hover:underline underline-offset-4">
+                    {item.name}
+                  </span>
+                  <span className="rounded border border-neutral-700 px-2 py-0.5 text-[11px] uppercase tracking-wider text-neutral-400">
+                    {item.tag}
+                  </span>
                 </div>
+                <div className="mt-1 text-xs text-neutral-500">{item.host}</div>
+                <p className="mt-3 text-sm text-neutral-400">{item.summary}</p>
               </a>
             ))}
           </div>
@@ -225,31 +201,22 @@ export default function HomePage() {
           <h2 className="text-sm font-medium uppercase tracking-widest text-neutral-400">
             Outside IT
           </h2>
-          <div className="overflow-hidden grid sm:grid-cols-12 rounded-lg border border-neutral-800 bg-neutral-900/30">
-            <div className="sm:col-span-4">
-              <img
-                src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1200&q=80"
-                alt="Woodworking workshop tools and timber"
-                className="h-48 sm:h-full w-full object-cover opacity-85"
-              />
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-lg border border-neutral-800 bg-neutral-900/30 p-6">
+            <div className="space-y-1 max-w-xl">
+              <h3 className="font-medium text-white">Slab Theory Studio</h3>
+              <p className="text-sm text-neutral-400">
+                Milwaukee-based woodworking and resin studio focused on one-of-one Wisconsin
+                slabs, custom furniture commissions, and handcrafted pieces.
+              </p>
             </div>
-            <div className="sm:col-span-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-6">
-              <div className="space-y-1 max-w-xl">
-                <h3 className="font-medium text-white">Slab Theory Studio</h3>
-                <p className="text-sm text-neutral-400">
-                  Milwaukee-based woodworking and resin studio focused on one-of-one Wisconsin
-                  slabs, custom furniture commissions, and handcrafted pieces.
-                </p>
-              </div>
-              <a
-                href="https://slabtheorystudio.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="shrink-0 rounded-md border border-neutral-700 px-4 py-2 text-sm text-neutral-200 hover:border-neutral-500 transition"
-              >
-                Visit slabtheorystudio.com
-              </a>
-            </div>
+            <a
+              href="https://slabtheorystudio.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 rounded-md border border-neutral-700 px-4 py-2 text-sm text-neutral-200 hover:border-neutral-500 transition"
+            >
+              Visit slabtheorystudio.com
+            </a>
           </div>
         </section>
 
