@@ -48,21 +48,6 @@ const SUBDOMAINS: SubdomainLink[] = [
   },
 ];
 
-const PERSONAL_INTERESTS = [
-  {
-    label: "Hockey & GM Modeling",
-    detail: "Roster construction, cap math, and building custom NHL front-office views.",
-  },
-  {
-    label: "Probabilistic Market Research",
-    detail: "Odds-weighted pattern frameworks and free-data experiments.",
-  },
-  {
-    label: "Woodworking & Craft",
-    detail: "Slabs, resin, and hands-on shop work away from screens.",
-  },
-];
-
 export default function HomePage() {
   return (
     <main className="min-h-screen bg-neutral-950 text-neutral-100">
@@ -72,12 +57,9 @@ export default function HomePage() {
           <span className="text-sm font-semibold tracking-wider uppercase text-neutral-200">
             positd.com
           </span>
-          <nav className="flex flex-wrap gap-6 text-sm text-neutral-400">
+          <nav className="flex gap-6 text-sm text-neutral-400">
             <a href="#capabilities" className="hover:text-neutral-100 transition">
               Capabilities
-            </a>
-            <a href="#about" className="hover:text-neutral-100 transition">
-              About
             </a>
             <a href="#labs" className="hover:text-neutral-100 transition">
               Subdomains
@@ -133,30 +115,6 @@ export default function HomePage() {
               >
                 <h3 className="font-medium text-base text-white">{pillar.title}</h3>
                 <p className="text-sm text-neutral-400 leading-relaxed">{pillar.summary}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* About */}
-        <section id="about" className="border-t border-neutral-800 pt-12 space-y-5">
-          <div className="max-w-2xl space-y-2">
-            <h2 className="text-sm font-medium uppercase tracking-widest text-neutral-400">
-              About
-            </h2>
-            <p className="text-sm text-neutral-400 leading-relaxed">
-              Independent advisory focused on high-availability infrastructure, security operations,
-              and targeted internal tooling—without resume bloat.
-            </p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-3">
-            {PERSONAL_INTERESTS.map((item) => (
-              <div
-                key={item.label}
-                className="rounded-lg border border-neutral-800/80 bg-neutral-900/30 p-4 space-y-1"
-              >
-                <h3 className="text-sm font-medium text-neutral-200">{item.label}</h3>
-                <p className="text-xs text-neutral-400 leading-relaxed">{item.detail}</p>
               </div>
             ))}
           </div>
