@@ -1,69 +1,200 @@
-import Image from "next/image";
+﻿// app/page.tsx
+type Pillar = {
+  title: string;
+  summary: string;
+};
 
-export default function Home() {
+type SubdomainLink = {
+  name: string;
+  host: string;
+  summary: string;
+  tag: string;
+};
+
+const PILLARS: Pillar[] = [
+  {
+    title: "Cybersecurity & Security Operations",
+    summary:
+      "24/7 SOC operating models, incident response, vulnerability management, and NERC-CIP / NIST governance built for regulated environments.",
+  },
+  {
+    title: "Application Development & Internal Tooling",
+    summary:
+      "Pragmatic web apps, dashboards, and automation workflows using TypeScript, Next.js, and Postgres/Supabase to eliminate manual toil.",
+  },
+  {
+    title: "Resilience & Hybrid Infrastructure",
+    summary:
+      "Disaster recovery simulations, VMware/AWS architecture, enterprise database reliability, and business continuity planning.",
+  },
+  {
+    title: "Vendor & Portfolio Advisory",
+    summary:
+      "Practical evaluation and oversight of MSSPs, SIEM/EDR/IAM platforms, and cross-functional technology programs.",
+  },
+  {
+    title: "Predictive Ops & Analytics",
+    summary:
+      "Capacity modeling and operational telemetry designed to catch resource bottlenecks early and cut recurring ticket drag.",
+  },
+];
+
+const SUBDOMAINS: SubdomainLink[] = [
+  {
+    name: "NHL GM Dashboard",
+    host: "nhl.positd.com",
+    summary: "Interactive roster, cap-modeling, and front-office data sandbox.",
+    tag: "Live Subdomain",
+  },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="min-h-screen bg-neutral-950 text-neutral-100">
+      <div className="mx-auto max-w-5xl px-6 py-16 space-y-20">
+        {/* Header / Nav */}
+        <header className="flex items-center justify-between border-b border-neutral-800 pb-6">
+          <span className="text-sm font-semibold tracking-wider uppercase text-neutral-200">
+            positd.com
+          </span>
+          <nav className="flex gap-6 text-sm text-neutral-400">
+            <a href="#capabilities" className="hover:text-neutral-100 transition">
+              Capabilities
+            </a>
+            <a href="#labs" className="hover:text-neutral-100 transition">
+              Subdomains
+            </a>
+            <a href="#outside-it" className="hover:text-neutral-100 transition">
+              Outside IT
+            </a>
+            <a href="#contact" className="hover:text-neutral-100 transition">
+              Contact
+            </a>
+          </nav>
+        </header>
+
+        {/* Hero */}
+        <section className="space-y-5 max-w-2xl">
+          <p className="text-xs font-medium uppercase tracking-widest text-neutral-400">
+            Technical Consulting &amp; Advisory
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-white">
+            Resilient systems, pragmatic security, and software built for real operations.
+          </h1>
+          <p className="text-base text-neutral-400 leading-relaxed">
+            Grounded in over two decades of enterprise IT, cybersecurity operations, and
+            infrastructure leadership across mission-critical utility and manufacturing
+            environments.
+          </p>
+          <div className="pt-2 flex flex-wrap gap-3">
+            <a
+              href="#contact"
+              className="rounded-md bg-white px-4 py-2 text-sm font-medium text-neutral-950 hover:bg-neutral-200 transition"
+            >
+              Get in touch
+            </a>
+            <a
+              href="#capabilities"
+              className="rounded-md border border-neutral-700 px-4 py-2 text-sm font-medium text-neutral-200 hover:border-neutral-500 transition"
+            >
+              Explore capabilities
+            </a>
+          </div>
+        </section>
+
+        {/* Capabilities Pillars */}
+        <section id="capabilities" className="space-y-6">
+          <h2 className="text-sm font-medium uppercase tracking-widest text-neutral-400">
+            Core Capabilities
+          </h2>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {PILLARS.map((pillar) => (
+              <div
+                key={pillar.title}
+                className="rounded-lg border border-neutral-800 bg-neutral-900/50 p-6 space-y-2"
+              >
+                <h3 className="font-medium text-base text-white">{pillar.title}</h3>
+                <p className="text-sm text-neutral-400 leading-relaxed">{pillar.summary}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Secondary Subdomains */}
+        <section id="labs" className="border-t border-neutral-800 pt-12 space-y-6">
+          <div className="space-y-1">
+            <h2 className="text-sm font-medium uppercase tracking-widest text-neutral-400">
+              Secondary Subdomains &amp; Builds
+            </h2>
+            <p className="text-sm text-neutral-500">
+              Live tools and experiments hosted on positd.com subdomains.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {SUBDOMAINS.map((item) => (
+              <a
+                key={item.host}
+                href={`https://${item.host}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group rounded-lg border border-neutral-800 bg-neutral-900/40 p-5 hover:border-neutral-600 transition"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-medium text-white group-hover:underline underline-offset-4">
+                    {item.name}
+                  </span>
+                  <span className="rounded border border-neutral-700 px-2 py-0.5 text-[11px] uppercase tracking-wider text-neutral-400">
+                    {item.tag}
+                  </span>
+                </div>
+                <div className="mt-1 text-xs text-neutral-500">{item.host}</div>
+                <p className="mt-3 text-sm text-neutral-400">{item.summary}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        {/* Outside IT */}
+        <section id="outside-it" className="border-t border-neutral-800 pt-12 space-y-4">
+          <h2 className="text-sm font-medium uppercase tracking-widest text-neutral-400">
+            Outside IT
+          </h2>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-lg border border-neutral-800 bg-neutral-900/30 p-6">
+            <div className="space-y-1 max-w-xl">
+              <h3 className="font-medium text-white">Slab Theory Studio</h3>
+              <p className="text-sm text-neutral-400">
+                Milwaukee-based woodworking and resin studio focused on one-of-one Wisconsin
+                slabs, custom furniture commissions, and handcrafted pieces.
+              </p>
+            </div>
+            <a
+              href="https://slabtheorystudio.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 rounded-md border border-neutral-700 px-4 py-2 text-sm text-neutral-200 hover:border-neutral-500 transition"
+            >
+              Visit slabtheorystudio.com
+            </a>
+          </div>
+        </section>
+
+        {/* Contact / Footer */}
+        <footer
+          id="contact"
+          className="border-t border-neutral-800 pt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-sm text-neutral-500"
+        >
+          <p>
+            Available for fractional advisory, security/resilience assessments, and targeted
+            application builds.
+          </p>
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="mailto:contact@positd.com"
+            className="text-neutral-200 hover:underline underline-offset-4"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+            contact@positd.com
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        </footer>
+      </div>
+    </main>
   );
 }
