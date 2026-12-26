@@ -47,7 +47,7 @@ export default function HomePage() {
     <main className="min-h-screen bg-neutral-950 text-neutral-100">
       <div className="mx-auto max-w-5xl px-6 py-16 space-y-20">
         {/* Header / Nav */}
-        <header className="flex items-center justify-between border-b border-neutral-800 pb-6">
+        <header className="flex items-center justify-between border-b border-slate-800 pb-6">
           <span className="text-sm font-semibold tracking-wider uppercase text-neutral-200">
             positd.com
           </span>
@@ -102,7 +102,7 @@ export default function HomePage() {
             Core Capabilities
           </h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            <div className="rounded-lg border border-neutral-800 bg-neutral-900/50 p-6 space-y-2">
+            <div className="rounded-lg border border-slate-800 bg-slate-900/70 p-6 space-y-2">
               <h3 className="font-medium text-base text-white">
                 Cybersecurity &amp; Security Operations
               </h3>
@@ -111,7 +111,7 @@ export default function HomePage() {
                 NERC-CIP / NIST governance built for regulated environments.
               </p>
             </div>
-            <div className="rounded-lg border border-neutral-800 bg-neutral-900/50 p-6 space-y-2">
+            <div className="rounded-lg border border-slate-800 bg-slate-900/70 p-6 space-y-2">
               <h3 className="font-medium text-base text-white">
                 Application Development &amp; Internal Tooling
               </h3>
@@ -120,7 +120,7 @@ export default function HomePage() {
                 Next.js, and Postgres/Supabase to eliminate manual toil.
               </p>
             </div>
-            <div className="rounded-lg border border-neutral-800 bg-neutral-900/50 p-6 space-y-2">
+            <div className="rounded-lg border border-slate-800 bg-slate-900/70 p-6 space-y-2">
               <h3 className="font-medium text-base text-white">
                 Resilience &amp; Hybrid Infrastructure
               </h3>
@@ -129,14 +129,14 @@ export default function HomePage() {
                 reliability, and business continuity planning.
               </p>
             </div>
-            <div className="rounded-lg border border-neutral-800 bg-neutral-900/50 p-6 space-y-2">
+            <div className="rounded-lg border border-slate-800 bg-slate-900/70 p-6 space-y-2">
               <h3 className="font-medium text-base text-white">Vendor &amp; Portfolio Advisory</h3>
               <p className="text-sm text-neutral-400 leading-relaxed">
                 Practical evaluation and oversight of MSSPs, SIEM/EDR/IAM platforms, and
                 cross-functional technology programs.
               </p>
             </div>
-            <div className="rounded-lg border border-neutral-800 bg-neutral-900/50 p-6 space-y-2">
+            <div className="rounded-lg border border-slate-800 bg-slate-900/70 p-6 space-y-2">
               <h3 className="font-medium text-base text-white">Predictive Ops &amp; Analytics</h3>
               <p className="text-sm text-neutral-400 leading-relaxed">
                 Capacity modeling and operational telemetry designed to catch resource bottlenecks
@@ -147,7 +147,7 @@ export default function HomePage() {
         </section>
 
         {/* Technology Projects */}
-        <section id="projects" className="border-t border-neutral-800 pt-12 space-y-6">
+        <section id="projects" className="border-t border-slate-800 pt-12 space-y-6">
           <div className="space-y-1">
             <h2 className="text-sm font-medium uppercase tracking-widest text-neutral-400">
               Technology Projects
@@ -164,7 +164,7 @@ export default function HomePage() {
                   href={`https://${item.host}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group rounded-lg border border-neutral-800 bg-neutral-900/40 p-5 hover:border-neutral-600 transition"
+                  className="group rounded-lg border border-slate-800 bg-slate-900/70 p-5 hover:border-slate-600 transition"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-medium text-white group-hover:underline underline-offset-4">
@@ -180,11 +180,11 @@ export default function HomePage() {
               ) : (
                 <div
                   key={item.name}
-                  className="rounded-lg border border-neutral-800/80 bg-neutral-900/30 p-5"
+                  className="rounded-lg border border-slate-800 bg-slate-900/70 p-5"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-medium text-neutral-200">{item.name}</span>
-                    <span className="rounded border border-neutral-800 px-2 py-0.5 text-[11px] uppercase tracking-wider text-neutral-500">
+                    <span className="rounded border border-slate-800 px-2 py-0.5 text-[11px] uppercase tracking-wider text-neutral-500">
                       {item.tag}
                     </span>
                   </div>
@@ -196,7 +196,7 @@ export default function HomePage() {
         </section>
 
         {/* Outside IT */}
-        <section id="outside-it" className="border-t border-neutral-800 pt-12 space-y-4">
+        <section id="outside-it" className="border-t border-slate-800 pt-12 space-y-4">
           <h2 className="text-sm font-medium uppercase tracking-widest text-neutral-400">
             Outside IT
           </h2>
@@ -204,13 +204,13 @@ export default function HomePage() {
             {OUTSIDE_IT_ITEMS.map((item) => (
               <div
                 key={item.name}
-                className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-lg border border-neutral-800 bg-neutral-900/30 p-6"
+                className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-lg border border-slate-800 bg-slate-900/70 p-6"
               >
                 <div className="space-y-1 max-w-xl">
                   <div className="flex items-center gap-2.5">
                     <h3 className="font-medium text-white">{item.name}</h3>
                     {item.tag && (
-                      <span className="rounded border border-neutral-800 px-2 py-0.5 text-[11px] uppercase tracking-wider text-neutral-500">
+                      <span className="rounded border border-slate-800 px-2 py-0.5 text-[11px] uppercase tracking-wider text-neutral-500">
                         {item.tag}
                       </span>
                     )}
@@ -229,7 +229,7 @@ export default function HomePage() {
                 ) : (
                   <span
                     aria-disabled="true"
-                    className="shrink-0 rounded-md border border-neutral-800/80 px-4 py-2 text-sm text-neutral-500 cursor-default"
+                    className="shrink-0 rounded-md border border-slate-800 px-4 py-2 text-sm text-neutral-500 cursor-default"
                   >
                     Travels (Coming Soon)
                   </span>
@@ -242,7 +242,7 @@ export default function HomePage() {
         {/* Contact / Footer */}
         <footer
           id="contact"
-          className="border-t border-neutral-800 pt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-sm text-neutral-500"
+          className="border-t border-slate-800 pt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-sm text-neutral-500"
         >
           <p>
             Available for fractional advisory, security/resilience assessments, and targeted
