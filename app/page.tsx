@@ -1,50 +1,21 @@
-﻿// app/page.tsx
-type Pillar = {
-  title: string;
-  summary: string;
-};
-
-type SubdomainLink = {
+﻿type SubdomainLink = {
   name: string;
-  host: string;
+  host?: string;
   summary: string;
   tag: string;
 };
 
-const PILLARS: Pillar[] = [
-  {
-    title: "Cybersecurity & Security Operations",
-    summary:
-      "24/7 SOC operating models, incident response, vulnerability management, and NERC-CIP / NIST governance built for regulated environments.",
-  },
-  {
-    title: "Application Development & Internal Tooling",
-    summary:
-      "Pragmatic web apps, dashboards, and automation workflows using TypeScript, Next.js, and Postgres/Supabase to eliminate manual toil.",
-  },
-  {
-    title: "Resilience & Hybrid Infrastructure",
-    summary:
-      "Disaster recovery simulations, VMware/AWS architecture, enterprise database reliability, and business continuity planning.",
-  },
-  {
-    title: "Vendor & Portfolio Advisory",
-    summary:
-      "Practical evaluation and oversight of MSSPs, SIEM/EDR/IAM platforms, and cross-functional technology programs.",
-  },
-  {
-    title: "Predictive Ops & Analytics",
-    summary:
-      "Capacity modeling and operational telemetry designed to catch resource bottlenecks early and cut recurring ticket drag.",
-  },
-];
-
-const SUBDOMAINS: SubdomainLink[] = [
+const TECHNOLOGY_PROJECTS: SubdomainLink[] = [
   {
     name: "NHL GM Dashboard",
     host: "nhl.positd.com",
     summary: "Interactive roster, cap-modeling, and front-office data sandbox.",
     tag: "Live Subdomain",
+  },
+  {
+    name: "Market Analysis Engine",
+    summary: "Probabilistic, odds-weighted pattern aggregation and market research tooling.",
+    tag: "Coming Soon",
   },
 ];
 
@@ -61,8 +32,8 @@ export default function HomePage() {
             <a href="#capabilities" className="hover:text-neutral-100 transition">
               Capabilities
             </a>
-            <a href="#labs" className="hover:text-neutral-100 transition">
-              Subdomains
+            <a href="#projects" className="hover:text-neutral-100 transition">
+              Technology Projects
             </a>
             <a href="#outside-it" className="hover:text-neutral-100 transition">
               Outside IT
@@ -108,49 +79,96 @@ export default function HomePage() {
             Core Capabilities
           </h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {PILLARS.map((pillar) => (
-              <div
-                key={pillar.title}
-                className="rounded-lg border border-neutral-800 bg-neutral-900/50 p-6 space-y-2"
-              >
-                <h3 className="font-medium text-base text-white">{pillar.title}</h3>
-                <p className="text-sm text-neutral-400 leading-relaxed">{pillar.summary}</p>
-              </div>
-            ))}
+            <div className="rounded-lg border border-neutral-800 bg-neutral-900/50 p-6 space-y-2">
+              <h3 className="font-medium text-base text-white">
+                Cybersecurity &amp; Security Operations
+              </h3>
+              <p className="text-sm text-neutral-400 leading-relaxed">
+                24/7 SOC operating models, incident response, vulnerability management, and
+                NERC-CIP / NIST governance built for regulated environments.
+              </p>
+            </div>
+            <div className="rounded-lg border border-neutral-800 bg-neutral-900/50 p-6 space-y-2">
+              <h3 className="font-medium text-base text-white">
+                Application Development &amp; Internal Tooling
+              </h3>
+              <p className="text-sm text-neutral-400 leading-relaxed">
+                Pragmatic web apps, dashboards, and automation workflows using TypeScript,
+                Next.js, and Postgres/Supabase to eliminate manual toil.
+              </p>
+            </div>
+            <div className="rounded-lg border border-neutral-800 bg-neutral-900/50 p-6 space-y-2">
+              <h3 className="font-medium text-base text-white">
+                Resilience &amp; Hybrid Infrastructure
+              </h3>
+              <p className="text-sm text-neutral-400 leading-relaxed">
+                Disaster recovery simulations, VMware/AWS architecture, enterprise database
+                reliability, and business continuity planning.
+              </p>
+            </div>
+            <div className="rounded-lg border border-neutral-800 bg-neutral-900/50 p-6 space-y-2">
+              <h3 className="font-medium text-base text-white">Vendor &amp; Portfolio Advisory</h3>
+              <p className="text-sm text-neutral-400 leading-relaxed">
+                Practical evaluation and oversight of MSSPs, SIEM/EDR/IAM platforms, and
+                cross-functional technology programs.
+              </p>
+            </div>
+            <div className="rounded-lg border border-neutral-800 bg-neutral-900/50 p-6 space-y-2">
+              <h3 className="font-medium text-base text-white">Predictive Ops &amp; Analytics</h3>
+              <p className="text-sm text-neutral-400 leading-relaxed">
+                Capacity modeling and operational telemetry designed to catch resource bottlenecks
+                early and cut recurring ticket drag.
+              </p>
+            </div>
           </div>
         </section>
 
-        {/* Secondary Subdomains */}
-        <section id="labs" className="border-t border-neutral-800 pt-12 space-y-6">
+        {/* Technology Projects */}
+        <section id="projects" className="border-t border-neutral-800 pt-12 space-y-6">
           <div className="space-y-1">
             <h2 className="text-sm font-medium uppercase tracking-widest text-neutral-400">
-              Secondary Subdomains &amp; Builds
+              Technology Projects
             </h2>
             <p className="text-sm text-neutral-500">
-              Live tools and experiments hosted on positd.com subdomains.
+              Subdomains, internal builds, and analytical tools in active development.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            {SUBDOMAINS.map((item) => (
-              <a
-                key={item.host}
-                href={`https://${item.host}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group rounded-lg border border-neutral-800 bg-neutral-900/40 p-5 hover:border-neutral-600 transition"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-medium text-white group-hover:underline underline-offset-4">
-                    {item.name}
-                  </span>
-                  <span className="rounded border border-neutral-700 px-2 py-0.5 text-[11px] uppercase tracking-wider text-neutral-400">
-                    {item.tag}
-                  </span>
+            {TECHNOLOGY_PROJECTS.map((item) =>
+              item.host ? (
+                <a
+                  key={item.name}
+                  href={`https://${item.host}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group rounded-lg border border-neutral-800 bg-neutral-900/40 p-5 hover:border-neutral-600 transition"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-medium text-white group-hover:underline underline-offset-4">
+                      {item.name}
+                    </span>
+                    <span className="rounded border border-neutral-700 px-2 py-0.5 text-[11px] uppercase tracking-wider text-neutral-400">
+                      {item.tag}
+                    </span>
+                  </div>
+                  <div className="mt-1 text-xs text-neutral-500">{item.host}</div>
+                  <p className="mt-3 text-sm text-neutral-400">{item.summary}</p>
+                </a>
+              ) : (
+                <div
+                  key={item.name}
+                  className="rounded-lg border border-neutral-800/80 bg-neutral-900/30 p-5"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-medium text-neutral-200">{item.name}</span>
+                    <span className="rounded border border-neutral-800 px-2 py-0.5 text-[11px] uppercase tracking-wider text-neutral-500">
+                      {item.tag}
+                    </span>
+                  </div>
+                  <p className="mt-3 text-sm text-neutral-400">{item.summary}</p>
                 </div>
-                <div className="mt-1 text-xs text-neutral-500">{item.host}</div>
-                <p className="mt-3 text-sm text-neutral-400">{item.summary}</p>
-              </a>
-            ))}
+              )
+            )}
           </div>
         </section>
 
@@ -188,10 +206,10 @@ export default function HomePage() {
             application builds.
           </p>
           <a
-            href="mailto:contact@positd.com"
+            href="mailto:craig@positd.com"
             className="text-neutral-200 hover:underline underline-offset-4"
           >
-            contact@positd.com
+            craig@positd.com
           </a>
         </footer>
       </div>
