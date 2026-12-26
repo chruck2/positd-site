@@ -5,6 +5,14 @@
   tag: string;
 };
 
+type OutsideItem = {
+  name: string;
+  href?: string;
+  cta?: string;
+  tag?: string;
+  summary: string;
+};
+
 const TECHNOLOGY_PROJECTS: SubdomainLink[] = [
   {
     name: "NHL GM Dashboard",
@@ -16,6 +24,21 @@ const TECHNOLOGY_PROJECTS: SubdomainLink[] = [
     name: "Market Analysis Engine",
     summary: "Probabilistic, odds-weighted pattern aggregation and market research tooling.",
     tag: "Coming Soon",
+  },
+];
+
+const OUTSIDE_IT_ITEMS: OutsideItem[] = [
+  {
+    name: "Slab Theory Studio",
+    href: "https://slabtheorystudio.com",
+    cta: "Visit slabtheorystudio.com",
+    summary:
+      "Milwaukee-based woodworking and resin studio focused on one-of-one Wisconsin slabs, custom furniture commissions, and handcrafted pieces.",
+  },
+  {
+    name: "Travels",
+    tag: "Coming Soon",
+    summary: "Field notes, routes, and trip logs outside the studio — coming soon.",
   },
 ];
 
@@ -177,22 +200,42 @@ export default function HomePage() {
           <h2 className="text-sm font-medium uppercase tracking-widest text-neutral-400">
             Outside IT
           </h2>
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-lg border border-neutral-800 bg-neutral-900/30 p-6">
-            <div className="space-y-1 max-w-xl">
-              <h3 className="font-medium text-white">Slab Theory Studio</h3>
-              <p className="text-sm text-neutral-400">
-                Milwaukee-based woodworking and resin studio focused on one-of-one Wisconsin
-                slabs, custom furniture commissions, and handcrafted pieces.
-              </p>
-            </div>
-            <a
-              href="https://slabtheorystudio.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="shrink-0 rounded-md border border-neutral-700 px-4 py-2 text-sm text-neutral-200 hover:border-neutral-500 transition"
-            >
-              Visit slabtheorystudio.com
-            </a>
+          <div className="space-y-4">
+            {OUTSIDE_IT_ITEMS.map((item) => (
+              <div
+                key={item.name}
+                className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-lg border border-neutral-800 bg-neutral-900/30 p-6"
+              >
+                <div className="space-y-1 max-w-xl">
+                  <div className="flex items-center gap-2.5">
+                    <h3 className="font-medium text-white">{item.name}</h3>
+                    {item.tag && (
+                      <span className="rounded border border-neutral-800 px-2 py-0.5 text-[11px] uppercase tracking-wider text-neutral-500">
+                        {item.tag}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-sm text-neutral-400">{item.summary}</p>
+                </div>
+                {item.href && item.cta ? (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="shrink-0 rounded-md border border-neutral-700 px-4 py-2 text-sm text-neutral-200 hover:border-neutral-500 transition"
+                  >
+                    {item.cta}
+                  </a>
+                ) : (
+                  <span
+                    aria-disabled="true"
+                    className="shrink-0 rounded-md border border-neutral-800/80 px-4 py-2 text-sm text-neutral-500 cursor-default"
+                  >
+                    Travels (Coming Soon)
+                  </span>
+                )}
+              </div>
+            ))}
           </div>
         </section>
 
