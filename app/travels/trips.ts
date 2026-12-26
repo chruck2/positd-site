@@ -28,10 +28,10 @@ export const TRIPS: Trip[] = [
   },
   {
     slug: "yukon-2025",
-    title: "Yukon 2025",
+    title: "Bonnet Plume River, Yukon 2025",
     year: 2025,
     dates: "2025",
-    summary: "Northern routes, wide horizons, and field notes. Gallery upload pending.",
+    summary: "Remote Yukon river expedition, portages, and field notes. Gallery upload pending.",
     active: false,
     photos: [],
   },
