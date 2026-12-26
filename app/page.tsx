@@ -38,8 +38,10 @@ const OUTSIDE_IT_ITEMS: OutsideItem[] = [
   },
   {
     name: "Travels",
-    tag: "Coming Soon",
-    summary: "Field notes, routes, and trip logs outside the studio — coming soon.",
+    href: "/travels",
+    cta: "View trip index",
+    tag: "Archive Index",
+    summary: "Field notes, routes, and trip cards (galleries staged offline).",
   },
 ];
 
