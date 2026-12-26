@@ -1,4 +1,4 @@
-﻿type SubdomainLink = {
+type SubdomainLink = {
   name: string;
   host?: string;
   summary: string;
@@ -22,8 +22,9 @@ const TECHNOLOGY_PROJECTS: SubdomainLink[] = [
   },
   {
     name: "Market Analysis Engine",
-    summary: "Probabilistic, odds-weighted pattern aggregation and market research tooling.",
-    tag: "Coming Soon",
+    host: "mae.positd.com",
+    summary: "Coinbase-powered BTC and SOL scoring engine with multi-timeframe indicators and pattern heuristics.",
+    tag: "Live Subdomain",
   },
 ];
 
