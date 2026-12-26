@@ -6,6 +6,10 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
+export function generateStaticParams() {
+  return TRIPS.map((trip) => ({ slug: trip.slug }));
+}
+
 export default async function TripGalleryPage({ params }: Props) {
   const { slug } = await params;
   const trip = TRIPS.find((item) => item.slug === slug);
