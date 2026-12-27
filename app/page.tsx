@@ -147,6 +147,16 @@ export default function HomePage() {
                 early and cut recurring ticket drag.
               </p>
             </div>
+            <div className="rounded-lg border border-slate-800 bg-slate-900/70 p-6 space-y-2">
+              <h3 className="font-medium text-base text-white">
+                Fractional Advisory &amp; Targeted Builds
+              </h3>
+              <p className="text-sm text-neutral-400 leading-relaxed">
+                Available for fractional advisory, security/resilience assessments, and targeted
+                application builds. Practical leadership across security operations, infrastructure
+                automation, and focused full-stack delivery.
+              </p>
+            </div>
           </div>
         </section>
 
@@ -240,20 +250,13 @@ export default function HomePage() {
                 )}
               </div>
             ))}
-                      <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-6 space-y-2">
-              <h3 className="text-base font-medium text-neutral-100">
-                Fractional Advisory &amp; Targeted Builds
-              </h3>
-              <p className="text-sm leading-relaxed text-neutral-300">
-                Available for fractional advisory, security/resilience assessments, and targeted
-                application builds. Practical leadership across security operations, infrastructure
-                automation, and focused full-stack delivery.
-              </p>
-            </div>
           </div>
         </section>
         {/* Contact / Footer */}
         <footer id="contact" className="border-t border-slate-800 pt-10">
+          <h2 className="mb-6 text-sm font-medium uppercase tracking-widest text-neutral-400">
+            Contact
+          </h2>
           <Link
             href="/cv"
             className="group block rounded-xl border border-slate-800 bg-slate-900/50 p-6 hover:border-slate-600 transition"
