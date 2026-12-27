@@ -30,13 +30,6 @@ const TECHNOLOGY_PROJECTS: SubdomainLink[] = [
 
 const OUTSIDE_IT_ITEMS: OutsideItem[] = [
   {
-    name: "CV",
-    href: "/cv",
-    cta: "View CV",
-    tag: "Profile",
-    summary: "Experience, board leadership, education, and print-ready PDF view.",
-  },
-  {
     name: "Slab Theory Studio",
     href: "https://slabtheorystudio.com",
     cta: "Visit slabtheorystudio.com",
@@ -264,7 +257,12 @@ export default function HomePage() {
           >
             craig@positd.com
           </a>
-        </footer>
+                  <div className="mt-3">
+            <Link href="/cv" className="inline-flex items-center rounded-md border border-neutral-700 px-3.5 py-1.5 text-sm text-neutral-100 hover:border-neutral-500 transition">
+              Curriculum Vitae
+            </Link>
+          </div>
+      </footer>
       </div>
     </main>
   );
