@@ -244,26 +244,30 @@ export default function HomePage() {
         </section>
 
         {/* Contact / Footer */}
-        <footer
-          id="contact"
-          className="border-t border-slate-800 pt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-sm text-neutral-500"
-        >
-          <p>
-            Available for fractional advisory, security/resilience assessments, and targeted
-            application builds.
-          </p>
-          <a
-            href="mailto:craig@positd.com"
-            className="text-neutral-200 hover:underline underline-offset-4"
+        <footer id="contact" className="border-t border-slate-800 pt-10">
+          <Link
+            href="/cv"
+            className="group block rounded-xl border border-slate-800 bg-slate-900/50 p-6 hover:border-slate-600 transition"
           >
-            craig@positd.com
-          </a>
-                  <div className="mt-3">
-            <Link href="/cv" className="inline-flex items-center rounded-md border border-neutral-700 px-3.5 py-1.5 text-sm text-neutral-100 hover:border-neutral-500 transition">
-              Curriculum Vitae
-            </Link>
-          </div>
-      </footer>
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div className="space-y-1.5 text-sm text-neutral-400">
+                <p className="text-neutral-200">
+                  Available for fractional advisory, security/resilience assessments, and targeted
+                  application builds.
+                </p>
+                <p className="text-xs uppercase tracking-wider text-neutral-500 group-hover:text-neutral-300 transition">
+                  Curriculum Vitae
+                </p>
+              </div>
+              <div className="shrink-0 flex flex-col sm:items-end gap-1.5">
+                <span className="text-sm text-neutral-200">craig@positd.com</span>
+                <span className="rounded-md border border-slate-700 px-4 py-1.5 text-sm text-neutral-100 group-hover:border-slate-500 transition">
+                  View CV
+                </span>
+              </div>
+            </div>
+          </Link>
+        </footer>
       </div>
     </main>
   );
