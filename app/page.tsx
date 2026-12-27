@@ -30,6 +30,13 @@ const TECHNOLOGY_PROJECTS: SubdomainLink[] = [
 
 const OUTSIDE_IT_ITEMS: OutsideItem[] = [
   {
+    name: "CV",
+    href: "/cv",
+    cta: "View CV",
+    tag: "Profile",
+    summary: "Experience, board leadership, education, and print-ready PDF view.",
+  },
+  {
     name: "Slab Theory Studio",
     href: "https://slabtheorystudio.com",
     cta: "Visit slabtheorystudio.com",
