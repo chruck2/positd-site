@@ -1,3 +1,4 @@
+import Link from "next/link";
 type SubdomainLink = {
   name: string;
   host?: string;
