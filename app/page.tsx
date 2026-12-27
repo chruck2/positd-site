@@ -240,9 +240,18 @@ export default function HomePage() {
                 )}
               </div>
             ))}
+                      <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-6 space-y-2">
+              <h3 className="text-base font-medium text-neutral-100">
+                Fractional Advisory &amp; Targeted Builds
+              </h3>
+              <p className="text-sm leading-relaxed text-neutral-300">
+                Available for fractional advisory, security/resilience assessments, and targeted
+                application builds. Practical leadership across security operations, infrastructure
+                automation, and focused full-stack delivery.
+              </p>
+            </div>
           </div>
         </section>
-
         {/* Contact / Footer */}
         <footer id="contact" className="border-t border-slate-800 pt-10">
           <Link
@@ -251,19 +260,12 @@ export default function HomePage() {
           >
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div className="space-y-1.5 text-sm text-neutral-400">
-                <p className="text-neutral-200">
-                  Available for fractional advisory, security/resilience assessments, and targeted
-                  application builds.
-                </p>
                 <p className="text-xs uppercase tracking-wider text-neutral-500 group-hover:text-neutral-300 transition">
                   Curriculum Vitae
                 </p>
               </div>
               <div className="shrink-0 flex flex-col sm:items-end gap-1.5">
                 <span className="text-sm text-neutral-200">craig@positd.com</span>
-                <span className="rounded-md border border-slate-700 px-4 py-1.5 text-sm text-neutral-100 group-hover:border-slate-500 transition">
-                  View CV
-                </span>
               </div>
             </div>
           </Link>
