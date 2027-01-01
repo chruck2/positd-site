@@ -16,6 +16,13 @@ type OutsideItem = {
 
 const TECHNOLOGY_PROJECTS: SubdomainLink[] = [
   {
+    name: "Cybersecurity Intelligence",
+    host: "cybersecurity.positd.com",
+    summary:
+      "CISA KEV and BOD 26-04 triage workspace with NVD/CNA enrichment, PURL normalization, and M&A vendor rollups.",
+    tag: "Live Subdomain",
+  },
+  {
     name: "NHL GM Dashboard",
     host: "nhl.positd.com",
     summary: "Interactive roster, cap-modeling, and front-office data sandbox.",
